@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>⚡ Gerencial Elétrico - ATS, Geradores, Correntes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 0.25rem 0;
+      color: #0b3b4f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sub {
+      color: #2c6979;
+      margin-bottom: 20px;
+      border-left: 4px solid #2c7da0;
+      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e4a6e;
+      border-left: 5px solid #f4a261;
+      padding-left: 12px;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: #e9ecef;
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: #f8f9fa;
+      padding: 10px 12px;
+      border-radius: 20px;
+      flex: 1;
+      text-align: center;
+    }
+
+    button {
+      background: #2c7da0;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 6px;
+      margin-bottom: 6px;
+      width: auto;
+      min-width: 130px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    button:active {
+      transform: scale(0.97);
+      background: #1f5e7e;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid #2c7da0;
+      color: #2c7da0;
+    }
+
+    .btn-outline:active {
+      background: #eef2fc;
+    }
+
+    .btn-danger {
+      background: #bc4a2c;
+    }
+    .btn-danger:active {
+      background: #9a3a20;
+    }
+
+    .btn-warning {
+      background: #e9b35f;
+      color: #2d2f36;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0 4px;
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #d0d9e4;
+      border-radius: 10px;
+      outline: none;
+    }
+    input[type="range"]:focus {
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      background: #2c7da0;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .value-read {
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: #eef2fa;
+      padding: 4px 12px;
+      border-radius: 24px;
+      display: inline-block;
+    }
+
+    .peak {
+      font-size: 0.8rem;
+      color: #5f6c7a;
+    }
+
+    .grid-2cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .warning-text {
+      color: #c4451b;
+      font-weight: 600;
+    }
+
+    .ok-text {
+      color: #2a7f49;
+    }
+
+    hr {
+      margin: 16px 0;
+      border: none;
+      border-top: 1px solid #dee2e6;
+    }
+
+    .calc-box {
+      background: #e6f4f1;
+      border-radius: 20px;
+      padding: 12px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6c7a89;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 500px) {
+      .grid-2cols {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      button {
+        width: 100%;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>⚡ PowerMonitor <span style="font-size: 0.9rem;">| Controle Manual</span></h1>
+  <div class="sub">ATS I/II • Picos de corrente • Geradores • Alertas automáticos</div>
+
+  <!-- ATS I e II -->
+  <div class="grid-2cols">
+    <div class="card">
+      <div class="card-title">🔄 ATS I</div>
+      <div id="ats1Status" class="badge" style="background:#d9e2ef;">🔌 Rede</div>
+      <button id="toggleAts1Btn">Alternar para GERADOR</button>
+    </div>
+    <div class="card">
+      <div class="card-title">🔄 ATS II</div>
+      <div id="ats2Status" class="badge" style="background:#d9e2ef;">🔌 Rede</div>
+      <button id="toggleAts2Btn">Alternar para GERADOR</button>
+    </div>
+  </div>
+
+  <!-- Correntes L1 L2 L3 + Picos -->
+  <div class="card">
+    <div class="card-title">📈 Correntes (A) & Picos</div>
+    <div class="flex-row">
+      <div style="flex:1"><span class="badge">L1</span>
+        <div><span id="curL1Val" class="value-read">150.0</span> A</div>
+        <div class="peak">⚡ Pico: <span id="peakL1">150.0</span> A</div>
+        <input type="range" id="sliderL1" min="0" max="300" step="1" value="150">
+      </div>
+      <div style="flex:1"><span class="badge">L2</span>
+        <div><span id="curL2Val" class="value-read">142.0</span> A</div>
+        <div class="peak">⚡ Pico: <span id="peakL2">142.0</span> A</div>
+        <input type="range" id="sliderL2" min="0" max="300" step="1" value="142">
+      </div>
+      <div style="flex:1"><span class="badge">L3</span>
+        <div><span id="curL3Val" class="value-read">138.0</span> A</div>
+        <div class="peak">⚡ Pico: <span id="peakL3">138.0</span> A</div>
+        <input type="range" id="sliderL3" min="0" max="300" step="1" value="138">
+      </div>
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+      <button id="resetPicosBtn" class="btn-outline" style="background:white; padding:6px 14px; font-size:0.8rem;">🔄 Reset Picos</button>
+    </div>
+    <div class="calc-box">
+      <span>📊 Corrente Média: <strong id="avgCurrent">0.0</strong> A &nbsp;|&nbsp;</span>
+      <span>⚡ Potência Aparente: <strong id="appPower">0.0</strong> kVA (380V trifásico)</span>
+    </div>
+  </div>
+
+  <!-- Rede Elétrica + Geradores 1 e 2 -->
+  <div class="card">
+    <div class="card-title">🏭 Rede Elétrica</div>
+    <div class="flex-row">
+      <span id="gridStatusText" class="badge ok-text" style="background:#d1e7dd;">✅ REDE OK</span>
+      <div style="display: flex; gap: 10px;">
+        <button id="failGridBtn" class="btn-warning">⚠️ Falta de Rede</button>
+        <button id="restoreGridBtn" class="btn-outline">🔌 Restaurar Rede</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2cols">
+    <!-- Gerador 1 -->
+    <div class="card">
+      <div class="card-title">🟢 GERADOR 1</div>
+      <div><span id="gen1State" class="badge" style="background:#e2e3e5;">⏹️ Parado</span></div>
+      <button id="toggleGen1Btn" style="background:#2c7da0;">LIGAR GERADOR 1</button>
+      <hr>
+      <div class="slider-label">🛢️ Nível Óleo: <span id="oil1Val">85</span>%</div>
+      <input type="range" id="oil1Slider" min="0" max="100" value="85" step="1">
+      <div class="slider-label">⛽ Nível Combustível: <span id="fuel1Val">70</span>%</div>
+      <input type="range" id="fuel1Slider" min="0" max="100" value="70" step="1">
+      <div id="manutAlert1" class="peak" style="margin-top: 8px;">✅ Níveis normais</div>
+    </div>
+
+    <!-- Gerador 2 -->
+    <div class="card">
+      <div class="card-title">🟢 GERADOR 2</div>
+      <div><span id="gen2State" class="badge" style="background:#e2e3e5;">⏹️ Parado</span></div>
+      <button id="toggleGen2Btn" style="background:#2c7da0;">LIGAR GERADOR 2</button>
+      <hr>
+      <div class="slider-label">🛢️ Nível Óleo: <span id="oil2Val">90</span>%</div>
+      <input type="range" id="oil2Slider" min="0" max="100" value="90" step="1">
+      <div class="slider-label">⛽ Nível Combustível: <span id="fuel2Val">65</span>%</div>
+      <input type="range" id="fuel2Slider" min="0" max="100" value="65" step="1">
+      <div id="manutAlert2" class="peak" style="margin-top: 8px;">✅ Níveis normais</div>
+    </div>
+  </div>
+
+  <!-- Manutenção / Resumo -->
+  <div class="card">
+    <div class="card-title">🔧 Manutenção & Alertas</div>
+    <div id="maintenanceMsg">✅ Todos os parâmetros dentro da normalidade</div>
+    <div id="criticalMsg" style="margin-top: 8px; font-weight:500;"></div>
+  </div>
+
+  <footer>Controle manual total • Alertas automáticos de corrente, rede, óleo/combustível</footer>
+</div>
+
+<script>
+  // --- Estado do sistema (armazenado em variáveis + sincronizado com DOM)
+  let ats1Mode = "REDE";     // "REDE" ou "GERADOR"
+  let ats2Mode = "REDE";
+  let gridOk = true;          // true = rede presente
+
+  let gen1Running = false;
+  let gen2Running = false;
+
+  // Níveis %
+  let oil1 = 85, fuel1 = 70;
+  let oil2 = 90, fuel2 = 65;
+
+  // Correntes e picos
+  let l1 = 150, l2 = 142, l3 = 138;
+  let peakL1 = 150, peakL2 = 142, peakL3 = 138;
+
+  // Constantes de alerta
+  const CURRENT_LIMIT = 180;
+  const LOW_OIL_FUEL_THRESHOLD = 15;
+
+  // Elementos DOM
+  const ats1StatusDiv = document.getElementById('ats1Status');
+  const ats2StatusDiv = document.getElementById('ats2Status');
+  const toggleAts1Btn = document.getElementById('toggleAts1Btn');
+  const toggleAts2Btn = document.getElementById('toggleAts2Btn');
+
+  const curL1Span = document.getElementById('curL1Val');
+  const curL2Span = document.getElementById('curL2Val');
+  const curL3Span = document.getElementById('curL3Val');
+  const peakL1Span = document.getElementById('peakL1');
+  const peakL2Span = document.getElementById('peakL2');
+  const peakL3Span = document.getElementById('peakL3');
+  const sliderL1 = document.getElementById('sliderL1');
+  const sliderL2 = document.getElementById('sliderL2');
+  const sliderL3 = document.getElementById('sliderL3');
+  const resetPicos = document.getElementById('resetPicosBtn');
+
+  const avgCurrentSpan = document.getElementById('avgCurrent');
+  const appPowerSpan = document.getElementById('appPower');
+
+  const gridStatusSpan = document.getElementById('gridStatusText');
+  const failGridBtn = document.getElementById('failGridBtn');
+  const restoreGridBtn = document.getElementById('restoreGridBtn');
+
+  const gen1StateSpan = document.getElementById('gen1State');
+  const gen2StateSpan = document.getElementById('gen2State');
+  const toggleGen1Btn = document.getElementById('toggleGen1Btn');
+  const toggleGen2Btn = document.getElementById('toggleGen2Btn');
+
+  const oil1Slider = document.getElementById('oil1Slider');
+  const fuel1Slider = document.getElementById('fuel1Slider');
+  const oil2Slider = document.getElementById('oil2Slider');
+  const fuel2Slider = document.getElementById('fuel2Slider');
+  const oil1ValSpan = document.getElementById('oil1Val');
+  const fuel1ValSpan = document.getElementById('fuel1Val');
+  const oil2ValSpan = document.getElementById('oil2Val');
+  const fuel2ValSpan = document.getElementById('fuel2Val');
+  const manutAlert1Div = document.getElementById('manutAlert1');
+  const manutAlert2Div = document.getElementById('manutAlert2');
+
+  const maintenanceMsgDiv = document.getElementById('maintenanceMsg');
+  const criticalMsgDiv = document.getElementById('criticalMsg');
+
+  // --- Funções auxiliares de cálculo e atualização UI
+  function updateCalculations() {
+    const avg = (l1 + l2 + l3) / 3;
+    avgCurrentSpan.innerText = avg.toFixed(1);
+    const voltage = 380;
+    const apparentKVA = (voltage * avg * Math.sqrt(3)) / 1000;
+    appPowerSpan.innerText = apparentKVA.toFixed(1);
+  }
+
+  function updateCurrentDisplay() {
+    curL1Span.innerText = l1.toFixed(1);
+    curL2Span.innerText = l2.toFixed(1);
+    curL3Span.innerText = l3.toFixed(1);
+    peakL1Span.innerText = peakL1.toFixed(1);
+    peakL2Span.innerText = peakL2.toFixed(1);
+    peakL3Span.innerText = peakL3.toFixed(1);
+    sliderL1.value = l1;
+    sliderL2.value = l2;
+    sliderL3.value = l3;
+    updateCalculations();
+  }
+
+  function updatePeaks(currentL1, currentL2, currentL3) {
+    if (currentL1 > peakL1) peakL1 = currentL1;
+    if (currentL2 > peakL2) peakL2 = currentL2;
+    if (currentL3 > peakL3) peakL3 = currentL3;
+    peakL1Span.innerText = peakL1.toFixed(1);
+    peakL2Span.innerText = peakL2.toFixed(1);
+    peakL3Span.innerText = peakL3.toFixed(1);
+  }
+
+  function resetAllPeaks() {
+    peakL1 = l1;
+    peakL2 = l2;
+    peakL3 = l3;
+    peakL1Span.innerText = peakL1.toFixed(1);
+    peakL2Span.innerText = peakL2.toFixed(1);
+    peakL3Span.innerText = peakL3.toFixed(1);
+    // alerta não é necessário, apenas reset manual
+    showToastAlert("🔁 Picos de corrente reiniciados", false);
+  }
+
+  function updateAtsUI() {
+    if (ats1Mode === "REDE") {
+      ats1StatusDiv.innerHTML = "🔌 Rede";
+      ats1StatusDiv.style.background = "#d1e7dd";
+      toggleAts1Btn.innerText = "Alternar para GERADOR";
+    } else {
+      ats1StatusDiv.innerHTML = "🟢 Gerador";
+      ats1StatusDiv.style.background = "#ffe5cc";
+      toggleAts1Btn.innerText = "Alternar para REDE";
+    }
+
+    if (ats2Mode === "REDE") {
+      ats2StatusDiv.innerHTML = "🔌 Rede";
+      ats2StatusDiv.style.background = "#d1e7dd";
+      toggleAts2Btn.innerText = "Alternar para GERADOR";
+    } else {
+      ats2StatusDiv.innerHTML = "🟢 Gerador";
+      ats2StatusDiv.style.background = "#ffe5cc";
+      toggleAts2Btn.innerText = "Alternar para REDE";
+    }
+  }
+
+  function updateGeneratorsUI() {
+    if (gen1Running) {
+      gen1StateSpan.innerHTML = "✅ Funcionando";
+      gen1StateSpan.style.background = "#c9e9d6";
+      toggleGen1Btn.innerText = "DESLIGAR GERADOR 1";
+      toggleGen1Btn.style.background = "#bc4a2c";
+    } else {
+      gen1StateSpan.innerHTML = "⏹️ Parado";
+      gen1StateSpan.style.background = "#e2e3e5";
+      toggleGen1Btn.innerText = "LIGAR GERADOR 1";
+      toggleGen1Btn.style.background = "#2c7da0";
+    }
+
+    if (gen2Running) {
+      gen2StateSpan.innerHTML = "✅ Funcionando";
+      gen2StateSpan.style.background = "#c9e9d6";
+      toggleGen2Btn.innerText = "DESLIGAR GERADOR 2";
+      toggleGen2Btn.style.background = "#bc4a2c";
+    } else {
+      gen2StateSpan.innerHTML = "⏹️ Parado";
+      gen2StateSpan.style.background = "#e2e3e5";
+      toggleGen2Btn.innerText = "LIGAR GERADOR 2";
+      toggleGen2Btn.style.background = "#2c7da0";
+    }
+
+    // Atualiza textos de manutenção visual
+    const oil1Low = oil1 < LOW_OIL_FUEL_THRESHOLD;
+    const fuel1Low = fuel1 < LOW_OIL_FUEL_THRESHOLD;
+    const oil2Low = oil2 < LOW_OIL_FUEL_THRESHOLD;
+    const fuel2Low = fuel2 < LOW_OIL_FUEL_THRESHOLD;
+
+    if (gen1Running && (oil1Low || fuel1Low)) {
+      manutAlert1Div.innerHTML = "⚠️ MANUTENÇÃO NECESSÁRIA (óleo/combustível baixo)";
+      manutAlert1Div.style.color = "#c4451b";
+    } else {
+      manutAlert1Div.innerHTML = "✅ Níveis adequados";
+      manutAlert1Div.style.color = "#2a7f49";
+    }
+
+    if (gen2Running && (oil2Low || fuel2Low)) {
+      manutAlert2Div.innerHTML = "⚠️ MANUTENÇÃO NECESSÁRIA (óleo/combustível baixo)";
+      manutAlert2Div.style.color = "#c4451b";
+    } else {
+      manutAlert2Div.innerHTML = "✅ Níveis adequados";
+      manutAlert2Div.style.color = "#2a7f49";
+    }
+  }
+
+  function updateGridUI() {
+    if (gridOk) {
+      gridStatusSpan.innerHTML = "✅ REDE OK";
+      gridStatusSpan.style.background = "#d1e7dd";
+      gridStatusSpan.classList.add("ok-text");
+    } else {
+      gridStatusSpan.innerHTML = "❌ FALTA DE REDE";
+      gridStatusSpan.style.background = "#f8d7da";
+      gridStatusSpan.classList.remove("ok-text");
+    }
+  }
+
+  function updateOilFuelDisplays() {
+    oil1ValSpan.innerText = oil1;
+    fuel1ValSpan.innerText = fuel1;
+    oil1Slider.value = oil1;
+    fuel1Slider.value = fuel1;
+    oil2ValSpan.innerText = oil2;
+    fuel2ValSpan.innerText = fuel2;
+    oil2Slider.value = oil2;
+    fuel2Slider.value = fuel2;
+    updateGeneratorsUI();
+    checkAlertsAndMaintenance(); // atuliza textos de alerta geral
+  }
+
+  // Alertas automáticos (condições críticas com window.alert)
+  let lastAlertFlags = {
+    currentOver: false,
+    noGridNoGen: false,
+    gen1Low: false,
+    gen2Low: false
+  };
+
+  function checkAlertsAndMaintenance() {
+    // 1) Alerta de corrente acima do limite
+    const overCurrent = (l1 > CURRENT_LIMIT || l2 > CURRENT_LIMIT || l3 > CURRENT_LIMIT);
+    if (overCurrent && !lastAlertFlags.currentOver) {
+      showToastAlert(`⚡ ALERTA: Corrente excedeu ${CURRENT_LIMIT}A! L1=${l1.toFixed(1)}A L2=${l2.toFixed(1)}A L3=${l3.toFixed(1)}A`, true);
+      lastAlertFlags.currentOver = true;
+    } else if (!overCurrent) {
+      lastAlertFlags.currentOver = false;
+    }
+
+    // 2) Alerta de rede indisponível e NENHUM gerador ligado (crítico)
+    const gridFailureNoGen = (!gridOk && !gen1Running && !gen2Running);
+    if (gridFailureNoGen && !lastAlertFlags.noGridNoGen) {
+      showToastAlert("🚨 ALERTA CRÍTICO: Rede elétrica FALHOU e nenhum gerador está em funcionamento!", true);
+      lastAlertFlags.noGridNoGen = true;
+    } else if (!gridFailureNoGen) {
+      lastAlertFlags.noGridNoGen = false;
+    }
+
+    // 3) Níveis baixos de óleo/combustível se gerador estiver ligado
+    const gen1LowCritical = (gen1Running && (oil1 < LOW_OIL_FUEL_THRESHOLD || fuel1 < LOW_OIL_FUEL_THRESHOLD));
+    const gen2LowCritical = (gen2Running && (oil2 < LOW_OIL_FUEL_THRESHOLD || fuel2 < LOW_OIL_FUEL_THRESHOLD));
+
+    if (gen1LowCritical && !lastAlertFlags.gen1Low) {
+      showToastAlert("🛢️ Gerador 1: Nível crítico de óleo ou combustível! Manutenção urgente.", true);
+      lastAlertFlags.gen1Low = true;
+    } else if (!gen1LowCritical) {
+      lastAlertFlags.gen1Low = false;
+    }
+
+    if (gen2LowCritical && !lastAlertFlags.gen2Low) {
+      showToastAlert("🛢️ Gerador 2: Nível crítico de óleo ou combustível! Manutenção urgente.", true);
+      lastAlertFlags.gen2Low = true;
+    } else if (!gen2LowCritical) {
+      lastAlertFlags.gen2Low = false;
+    }
+
+    // Atualiza mensagens de manutenção no rodapé
+    let maintenanceList = [];
+    if (oil1 < 20 || fuel1 < 20) maintenanceList.push("Gerador 1 necessita manutenção (níveis baixos)");
+    if (oil2 < 20 || fuel2 < 20) maintenanceList.push("Gerador 2 necessita manutenção (níveis baixos)");
+    if (maintenanceList.length > 0) {
+      maintenanceMsgDiv.innerHTML = "⚠️ " + maintenanceList.join(" • ");
+      maintenanceMsgDiv.style.color = "#bc4a2c";
+    } else {
+      maintenanceMsgDiv.innerHTML = "✅ Todos os parâmetros dentro da normalidade";
+      maintenanceMsgDiv.style.color = "#2a7f49";
+    }
+
+    // Mensagem adicional crítica geral
+    if (!gridOk && !gen1Running && !gen2Running) criticalMsgDiv.innerHTML = "🔴 SEM ENERGIA - Ligue um gerador manualmente!";
+    else if (!gridOk && (gen1Running || gen2Running)) criticalMsgDiv.innerHTML = "🟡 Rede ausente, mas gerador(es) ativo(s).";
+    else criticalMsgDiv.innerHTML = "🟢 Sistema em monitoramento ativo.";
+  }
+
+  // Função para alertas sem flood usando confirmação visual, porém com window.alert para total atenção
+  let lastAlertTime = 0;
+  function showToastAlert(msg, isAlert) {
+    // Usamos alert nativo para máximo destaque (funcional 100% em mobile)
+    if (isAlert) {
+      const now = Date.now();
+      if (now - lastAlertTime > 1800) {  // evita spam excessivo
+        alert(msg);
+        lastAlertTime = now;
+      }
+    } else {
+      // mensagem silenciosa (console ou poderia usar toast, mas manter alerta apenas)
+      console.log("[INFO] " + msg);
+    }
+  }
+
+  // Eventos de alteração de corrente
+  function onCurrentChange() {
+    l1 = parseFloat(sliderL1.value);
+    l2 = parseFloat(sliderL2.value);
+    l3 = parseFloat(sliderL3.value);
+    updatePeaks(l1, l2, l3);
+    updateCurrentDisplay();
+    checkAlertsAndMaintenance();
+  }
+
+  sliderL1.addEventListener('input', onCurrentChange);
+  sliderL2.addEventListener('input', onCurrentChange);
+  sliderL3.addEventListener('input', onCurrentChange);
+
+  resetPicos.addEventListener('click', () => {
+    resetAllPeaks();
+    checkAlertsAndMaintenance();
+  });
+
+  // ATS manual
+  toggleAts1Btn.addEventListener('click', () => {
+    ats1Mode = ats1Mode === "REDE" ? "GERADOR" : "REDE";
+    updateAtsUI();
+    showToastAlert(`ATS I alterado para ${ats1Mode}`, false);
+    checkAlertsAndMaintenance();
+  });
+  toggleAts2Btn.addEventListener('click', () => {
+    ats2Mode = ats2Mode === "REDE" ? "GERADOR" : "REDE";
+    updateAtsUI();
+    showToastAlert(`ATS II alterado para ${ats2Mode}`, false);
+    checkAlertsAndMaintenance();
+  });
+
+  // Rede
+  failGridBtn.addEventListener('click', () => {
+    if (gridOk === true) {
+      gridOk = false;
+      updateGridUI();
+      showToastAlert("🔌 Rede elétrica: FALHA simulada!", true);
+      checkAlertsAndMaintenance();
+    } else {
+      showToastAlert("Rede já está em falta.", false);
+    }
+  });
+  restoreGridBtn.addEventListener('click', () => {
+    if (gridOk === false) {
+      gridOk = true;
+      updateGridUI();
+      showToastAlert("✅ Rede restaurada.", false);
+      checkAlertsAndMaintenance();
+    } else {
+      showToastAlert("Rede já está OK.", false);
+    }
+  });
+
+  // Geradores (ligar/desligar)
+  toggleGen1Btn.addEventListener('click', () => {
+    gen1Running = !gen1Running;
+    updateGeneratorsUI();
+    showToastAlert(`Gerador 1 ${gen1Running ? "LIGADO" : "DESLIGADO"} manualmente.`, false);
+    checkAlertsAndMaintenance();
+  });
+  toggleGen2Btn.addEventListener('click', () => {
+    gen2Running = !gen2Running;
+    updateGeneratorsUI();
+    showToastAlert(`Gerador 2 ${gen2Running ? "LIGADO" : "DESLIGADO"} manualmente.`, false);
+    checkAlertsAndMaintenance();
+  });
+
+  // Sliders de manutenção óleo/combustível
+  oil1Slider.addEventListener('input', (e) => { oil1 = parseInt(e.target.value); updateOilFuelDisplays(); checkAlertsAndMaintenance(); });
+  fuel1Slider.addEventListener('input', (e) => { fuel1 = parseInt(e.target.value); updateOilFuelDisplays(); checkAlertsAndMaintenance(); });
+  oil2Slider.addEventListener('input', (e) => { oil2 = parseInt(e.target.value); updateOilFuelDisplays(); checkAlertsAndMaintenance(); });
+  fuel2Slider.addEventListener('input', (e) => { fuel2 = parseInt(e.target.value); updateOilFuelDisplays(); checkAlertsAndMaintenance(); });
+
+  // Inicialização completa
+  function init() {
+    updateAtsUI();
+    updateCurrentDisplay();
+    updateGridUI();
+    updateGeneratorsUI();
+    updateOilFuelDisplays();
+    checkAlertsAndMaintenance();
+  }
+  init();
+</script>
+</body>
+</html>
